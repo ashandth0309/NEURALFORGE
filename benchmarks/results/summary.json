@@ -1,0 +1,10 @@
+{
+  "benchmark_scope": "Synthetic indexed symbol localization; no bug detection or patch correctness evaluated",
+  "case_count": 12,
+  "fixture_sha256": "ca012fcd4abf71b79e451f1d369ba711565710cbcee43269395a84e8fc592208",
+  "hit_at_1": 0.75,
+  "hit_at_3": 0.75,
+  "median_latency_ms": 0.040375,
+  "mrr": 0.75,
+  "repetitions": 20
+}

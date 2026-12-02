@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic TypeScript repository snapshots with deliberately identified defect locations. Symbol-name retrieval benchmark, NOT verified bug-fix detection.",
+  "repositories": [
+    {"id":"checkout-fixture","files":[
+      {"path":"src/cart.ts","symbols":[{"name":"calculateTax","kind":"function","line":8},{"name":"applyDiscount","kind":"function","line":28},{"name":"CartItem","kind":"interface","line":2}]},
+      {"path":"src/payment.ts","symbols":[{"name":"chargeCard","kind":"function","line":11},{"name":"refundCard","kind":"function","line":39},{"name":"PaymentStatus","kind":"type","line":2}]},
+      {"path":"src/receipts.ts","symbols":[{"name":"formatReceipt","kind":"function","line":7},{"name":"emailReceipt","kind":"function","line":27}]}]},
+    {"id":"scheduler-fixture","files":[
+      {"path":"src/jobs.ts","symbols":[{"name":"retryFailedJob","kind":"function","line":15},{"name":"scheduleJob","kind":"function","line":41},{"name":"JobState","kind":"enum","line":2}]},
+      {"path":"src/queue.ts","symbols":[{"name":"dequeueJob","kind":"function","line":19},{"name":"enqueueJob","kind":"function","line":39}]},
+      {"path":"src/time.ts","symbols":[{"name":"parseTimeZone","kind":"function","line":9},{"name":"convertDeadline","kind":"function","line":30}]}]},
+    {"id":"profiles-fixture","files":[
+      {"path":"src/auth.ts","symbols":[{"name":"validateSession","kind":"function","line":9},{"name":"rotateToken","kind":"function","line":31}]},
+      {"path":"src/profile.ts","symbols":[{"name":"updateAvatar","kind":"function","line":11},{"name":"normalizeUsername","kind":"function","line":36}]},
+      {"path":"src/privacy.ts","symbols":[{"name":"redactEmail","kind":"function","line":10},{"name":"removeAccount","kind":"function","line":37}]}]}
+  ],
+  "cases": [
+    {"id":"BUG-001","repo":"checkout-fixture","query":"calculateTax","expected_path":"src/cart.ts","expected_symbol":"calculateTax","description":"Tax applied before currency rounding"},
+    {"id":"BUG-002","repo":"checkout-fixture","query":"coupon handling","expected_path":"src/cart.ts","expected_symbol":"applyDiscount","description":"Negative discount handling; semantic lookup challenge"},
+    {"id":"BUG-003","repo":"checkout-fixture","query":"chargeCard","expected_path":"src/payment.ts","expected_symbol":"chargeCard","description":"Payment retries duplicate charges"},
+    {"id":"BUG-004","repo":"checkout-fixture","query":"formatReceipt","expected_path":"src/receipts.ts","expected_symbol":"formatReceipt","description":"Receipt precision mismatch"},
+    {"id":"BUG-005","repo":"scheduler-fixture","query":"retryFailedJob","expected_path":"src/jobs.ts","expected_symbol":"retryFailedJob","description":"Retry storm after transient failures"},
+    {"id":"BUG-006","repo":"scheduler-fixture","query":"dequeueJob","expected_path":"src/queue.ts","expected_symbol":"dequeueJob","description":"Consumer starvation"},
+    {"id":"BUG-007","repo":"scheduler-fixture","query":"time zone","expected_path":"src/time.ts","expected_symbol":"parseTimeZone","description":"Cross-region timezone conversion; semantic lookup challenge"},
+    {"id":"BUG-008","repo":"scheduler-fixture","query":"convertDeadline","expected_path":"src/time.ts","expected_symbol":"convertDeadline","description":"DST boundary error"},
+    {"id":"BUG-009","repo":"profiles-fixture","query":"validateSession","expected_path":"src/auth.ts","expected_symbol":"validateSession","description":"Expired session erroneously accepted"},
+    {"id":"BUG-010","repo":"profiles-fixture","query":"updateAvatar","expected_path":"src/profile.ts","expected_symbol":"updateAvatar","description":"Unsafe avatar file extension"},
+    {"id":"BUG-011","repo":"profiles-fixture","query":"privacy deletion","expected_path":"src/privacy.ts","expected_symbol":"removeAccount","description":"Account removal leaves residual records; semantic lookup challenge"},
+    {"id":"BUG-012","repo":"profiles-fixture","query":"redactEmail","expected_path":"src/privacy.ts","expected_symbol":"redactEmail","description":"Email exposure in logging"}
+  ]
+}

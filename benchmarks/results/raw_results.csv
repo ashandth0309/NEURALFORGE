@@ -1,0 +1,13 @@
+case_id,repository,query,expected_path,expected_symbol,rank,hit_at_1,hit_at_3,reciprocal_rank,latency_ms
+BUG-001,checkout-fixture,calculateTax,src/cart.ts,calculateTax,1,1,1,1.0,0.0465
+BUG-002,checkout-fixture,coupon handling,src/cart.ts,applyDiscount,,0,0,0,0.04085
+BUG-003,checkout-fixture,chargeCard,src/payment.ts,chargeCard,1,1,1,1.0,0.0466
+BUG-004,checkout-fixture,formatReceipt,src/receipts.ts,formatReceipt,1,1,1,1.0,0.0406
+BUG-005,scheduler-fixture,retryFailedJob,src/jobs.ts,retryFailedJob,1,1,1,1.0,0.03755
+BUG-006,scheduler-fixture,dequeueJob,src/queue.ts,dequeueJob,1,1,1,1.0,0.04015
+BUG-007,scheduler-fixture,time zone,src/time.ts,parseTimeZone,,0,0,0,0.0438
+BUG-008,scheduler-fixture,convertDeadline,src/time.ts,convertDeadline,1,1,1,1.0,0.0373
+BUG-009,profiles-fixture,validateSession,src/auth.ts,validateSession,1,1,1,1.0,0.04205
+BUG-010,profiles-fixture,updateAvatar,src/profile.ts,updateAvatar,1,1,1,1.0,0.0388
+BUG-011,profiles-fixture,privacy deletion,src/privacy.ts,removeAccount,,0,0,0,0.03695
+BUG-012,profiles-fixture,redactEmail,src/privacy.ts,redactEmail,1,1,1,1.0,0.0381
