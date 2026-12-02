@@ -28,6 +28,10 @@ app = FastAPI(
     version="0.3.0",
 )
 
+# M06: disabled-by-default developer-only read-only bridge.
+from apps.api.recovery_routes import router as m06_recovery_router
+app.include_router(m06_recovery_router)
+
 
 class SymbolResult(BaseModel):
     path: str
