@@ -1,0 +1,5 @@
+{
+  "schema_version": 2,
+  "repositories": [{"id": "replace-repo-id", "checkout": "relative-checkout-folder", "index": "relative-index.json", "commit": "REPLACE_WITH_40_CHAR_GIT_SHA"}],
+  "cases": [{"id": "replace-issue-id", "repo": "replace-repo-id", "query": "replaceSymbol", "expected_path": "src/module.ts", "expected_symbol": "replaceSymbol", "evidence_url": "https://github.com/ORG/REPO/issues/NUMBER"}]
+}
